@@ -5,7 +5,9 @@
 3. After a minute the app is live at `https://<your-username>.github.io/<repo-name>/`.
 4. On the phone, open that link and choose **Add to Home Screen** (iPhone: Share > Add to Home Screen; Android Chrome: menu > Install app).
 
-Reference images load from `raw.githubusercontent.com/nandiniprava1952-spec/mcp/main/` (that repo must stay public). They are cached after first view, so open each page once while online to use them offline.
+Upload the **`en/`** folder too (English card pages, `en/page_ref_NN.jpg`, NN = page number). These are served from the app itself, so they work offline once downloaded.
+
+Odia reference images load from `raw.githubusercontent.com/nandiniprava1952-spec/mcp/main/` (that repo must stay public). They are cached after first view, so open each page once while online to use them offline.
 
 ## How updates reach users
 The app checks for a new version when it opens, when the user comes back to it, and every 30 minutes
@@ -18,3 +20,11 @@ The app checks for a new version when it opens, when the user comes back to it, 
 
 **To release an update:** change your files, then bump the version name at the top of `sw.js` (`V`, e.g. `mcp-v17`).
 That is the only thing phones look at. `update-kit.js` must stay listed in the file list at the top of `sw.js`.
+
+## Language choice
+The app starts in Odia; the user's last choice is remembered.
+The **English | ଓଡ଼ିଆ** picker (cover screen and every page view; also the top-right/bottom button) switches the app text *and* the reference card image.
+English images exist for pages 1–4 and 7–50. Pages 5–6 (Red Card) and 51–53 (scheme pages) have no English version yet and show the Odia image with a note.
+To add one later: save it as `en/page_ref_NN.jpg` and remove NN from `NOEN` in `index.html`.
+The ⬇ offline button downloads the images of the currently chosen language.
+This release is `mcp-v29`.
