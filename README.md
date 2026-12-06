@@ -27,4 +27,4 @@ The language toggle button (top-left on the cover, bottom-right on every other s
 English images exist for pages 1–50. Pages 5–6 (Red Card) are straightened copies of the phone photos and are used in both languages. Pages 51–53 (scheme pages) have no English version yet and show the Odia image with a note.
 To add one later: save it as `en/page_ref_NN.jpg` and remove NN from `NOEN` in `index.html`.
 The ⬇ offline button downloads the images of the currently chosen language.
-This release is `mcp-v31`.
+This release is `mcp-v32`.

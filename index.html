@@ -122,14 +122,14 @@ or:{app:'ମମତା Card - Photo kit',recs:'ରେକର୍ଡ',ins2:'ଇନ�
 D.en.noen='English version of this page is not available yet — showing the Odia page.';D.or.noen='ଏହି ପୃଷ୍ଠାର ଇଂରାଜୀ ସଂସ୍କରଣ ଏପର୍ଯ୍ୟନ୍ତ ନାହିଁ — ଓଡ଼ିଆ ପୃଷ୍ଠା ଦେଖାଯାଉଛି।';D.en.onl='Online';D.en.ofl='Offline';D.or.onl='ଅନଲାଇନ୍';D.or.ofl='ଅଫଲାଇନ୍';
 function netUpd(){const on=navigator.onLine,t=tr(on?'onl':'ofl');document.querySelectorAll('.net').forEach(n=>{n.classList.toggle('off',!on);n.lastElementChild.textContent=t})}
 addEventListener('online',netUpd);addEventListener('offline',netUpd);document.addEventListener('visibilitychange',()=>{if(!document.hidden)netUpd()});
-let L='or';try{L=localStorage.lang=='en'?'en':'or'}catch(e){}
+let L='or';try{L=localStorage.lang2=='en'?'en':'or'}catch(e){} // new key (lang2): earlier saved English choices are reset, app starts in Odia
 const tr=(k,n)=>(D[L][k]||D.en[k]).replace('{n}',n).replace('{N}',NP);
 function applyT(){document.documentElement.lang=L;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tr(e.dataset.t));
  for(const[i,k]of Object.entries({hc:'cov',hh:'hom',ho:'off',hi:'ins'}))$('#'+i).setAttribute('aria-label',tr(k));
  $('#hl').textContent=$('#cl').textContent=L=='en'?'ଓଡ଼ିଆ':'EN';chkDone();netUpd();window.UpdateKit&&UpdateKit.refresh()}
 function toast(m){let e=$('#ts');if(!e){e=document.createElement('div');e.id='ts';document.body.append(e)}e.textContent=m;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,3000)}
-function setL(l){L=l;try{localStorage.lang=L}catch(e){}applyT();route()}
+function setL(l){L=l;try{localStorage.lang2=L}catch(e){}applyT();route()}
 $('#hl').onclick=$('#cl').onclick=()=>setL(L=='en'?'or':'en');
 $('#hc').onclick=()=>$('#cv').hidden=false;
 $('#hr').onclick=()=>{const t=$('#rl');t&&t.scrollIntoView({behavior:'smooth',block:'start'})};
