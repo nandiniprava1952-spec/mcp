@@ -23,8 +23,8 @@ That is the only thing phones look at. `update-kit.js` must stay listed in the f
 
 ## Language choice
 The app starts in Odia; the user's last choice is remembered.
-The **English | ଓଡ଼ିଆ** picker (cover screen and every page view; also the top-right/bottom button) switches the app text *and* the reference card image.
-English images exist for pages 1–4 and 7–50. Pages 5–6 (Red Card) and 51–53 (scheme pages) have no English version yet and show the Odia image with a note.
+The language toggle button (top-left on the cover, bottom-right on every other screen) switches the app text *and* the reference card image.
+English images exist for pages 1–50. Pages 5–6 (Red Card) are straightened copies of the phone photos and are used in both languages. Pages 51–53 (scheme pages) have no English version yet and show the Odia image with a note.
 To add one later: save it as `en/page_ref_NN.jpg` and remove NN from `NOEN` in `index.html`.
 The ⬇ offline button downloads the images of the currently chosen language.
-This release is `mcp-v29`.
+This release is `mcp-v31`.
